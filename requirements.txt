@@ -1,0 +1,7 @@
+# Tested together with Python 3.12; use a fresh virtual environment.
+qiskit==2.6.3
+qiskit-aer==0.18.4
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+pylatexenc==2.11

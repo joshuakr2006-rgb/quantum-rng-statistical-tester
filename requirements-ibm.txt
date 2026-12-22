@@ -1,0 +1,2 @@
+# Optional: only needed for ibm_hardware.py (real QPU run)
+qiskit-ibm-runtime>=0.40.0

@@ -1,0 +1,18 @@
+test_bit_length (test_qrng.TestCircuit.test_bit_length) ... ok
+test_reproducible (test_qrng.TestCircuit.test_reproducible) ... ok
+test_structure (test_qrng.TestCircuit.test_structure) ... ok
+test_hex_token_and_exhaustion (test_qrng.TestPostProcessing.test_hex_token_and_exhaustion) ... ok
+test_invalid_inputs (test_qrng.TestPostProcessing.test_invalid_inputs) ... ok
+test_noisy_fails_then_debiased_passes (test_qrng.TestPostProcessing.test_noisy_fails_then_debiased_passes) ... ok
+test_rejection_sampling_range_and_uniformity (test_qrng.TestPostProcessing.test_rejection_sampling_range_and_uniformity) ... ok
+test_von_neumann_mapping (test_qrng.TestPostProcessing.test_von_neumann_mapping) ... ok
+test_alternating_fools_chi2_but_not_runs (test_qrng.TestStats.test_alternating_fools_chi2_but_not_runs) ... ok
+test_constant_stream_fails (test_qrng.TestStats.test_constant_stream_fails) ... ok
+test_entropy (test_qrng.TestStats.test_entropy) ... ok
+test_ideal_quantum_passes (test_qrng.TestStats.test_ideal_quantum_passes) ... ok
+test_inadequate_samples_rejected (test_qrng.TestStats.test_inadequate_samples_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.123s
+
+OK

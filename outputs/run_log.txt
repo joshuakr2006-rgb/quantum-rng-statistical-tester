@@ -1,0 +1,59 @@
+=== Circuits ===
+1-qubit coin flip:
+      ┌───┐┌─┐
+  q: ┤ H ├┤M├
+     └───┘└╥┘
+c: 1/══════╩═
+           0 
+8-qubit register:
+      ┌───┐ ░ ┌─┐                     
+q_0: ┤ H ├─░─┤M├─────────────────────
+     ├───┤ ░ └╥┘┌─┐                  
+q_1: ┤ H ├─░──╫─┤M├──────────────────
+     ├───┤ ░  ║ └╥┘┌─┐               
+q_2: ┤ H ├─░──╫──╫─┤M├───────────────
+     ├───┤ ░  ║  ║ └╥┘┌─┐            
+q_3: ┤ H ├─░──╫──╫──╫─┤M├────────────
+     ├───┤ ░  ║  ║  ║ └╥┘┌─┐         
+q_4: ┤ H ├─░──╫──╫──╫──╫─┤M├─────────
+     ├───┤ ░  ║  ║  ║  ║ └╥┘┌─┐      
+q_5: ┤ H ├─░──╫──╫──╫──╫──╫─┤M├──────
+     ├───┤ ░  ║  ║  ║  ║  ║ └╥┘┌─┐   
+q_6: ┤ H ├─░──╫──╫──╫──╫──╫──╫─┤M├───
+     ├───┤ ░  ║  ║  ║  ║  ║  ║ └╥┘┌─┐
+q_7: ┤ H ├─░──╫──╫──╫──╫──╫──╫──╫─┤M├
+     └───┘ ░  ║  ║  ║  ║  ║  ║  ║ └╥┘
+c: 8/═════════╩══╩══╩══╩══╩══╩══╩══╩═
+              0  1  2  3  4  5  6  7 
+
+=== Statistical audit ===
+| Randomness Source | Bits | 0 / 1 Balance | Shannon Entropy | Chi-Square p | Runs Test p | Audit Verdict |
+| :--- | ---: | :--- | ---: | ---: | ---: | :--- |
+| Ideal Quantum Simulator | 16,384 | 49.54% / 50.46% | 0.9999 | 0.2350 | 0.0692 | PASS |
+| Classical PRNG (random) | 16,384 | 49.80% / 50.20% | 1.0000 | 0.6171 | 0.3721 | PASS |
+| Raw Noisy QPU Simulation | 65,536 | 54.64% / 45.36% | 0.9938 | < 0.0001 | 0.3301 | FAIL (Frequency) |
+| Post-Processed Simulation (Von Neumann) | 16,172 | 50.12% / 49.88% | 1.0000 | 0.7651 | 0.4413 | PASS |
+
+| Randomness Source | Bits | 0 / 1 Balance | Shannon Entropy | Chi-Square p | Runs Test p | Audit Verdict |
+| :--- | ---: | :--- | ---: | ---: | ---: | :--- |
+| Bonus: Simulated T1 relaxation + readout | 65,536 | 58.55% / 41.45% | 0.9788 | < 0.0001 | 0.0212 | FAIL (Frequency) |
+| Bonus: Simulated T1 + readout after Von Neumann | 16,042 | 50.63% / 49.37% | 0.9999 | 0.1107 | 0.5619 | PASS |
+
+Von Neumann retention: 16,172/65,536 raw bits (24.68%)
+
+=== Byte-level chi-square (256 bins) ===
+  Ideal quantum     2,048 bytes   chi2=   223.5   p=0.9232
+  Raw noisy QPU     8,192 bytes   chi2=   900.9   p=6.002e-73
+  Von Neumann QPU   2,021 bytes   chi2=   255.9   p=0.4725
+
+Dice rolls (1-6), first 12: [6, 6, 6, 4, 6, 6, 1, 4, 5, 3, 1, 5]
+Dice face counts: {1: 321, 2: 325, 3: 312, 4: 334, 5: 331, 6: 334}
+128-bit demo hex tokens (NOT cryptographic keys):
+   81c505c6c02797c195f47a14df15ad60
+   ea7cf9ff969529294b0d6a6b66503e63
+   ef72cdeedf3d25d37e0b05f9cef942ae
+Demo integer in [100, 200]: 121
+
+Negative control (0101...): chi2 p=1.000, runs p=0, FAIL (Runs)
+
+All figures and tables saved in: outputs/

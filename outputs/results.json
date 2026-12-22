@@ -1,0 +1,210 @@
+{
+  "config": {
+    "qubits": 8,
+    "ideal_shots": 2048,
+    "noisy_shots": 8192,
+    "p1_to_0": 0.1,
+    "p0_to_1": 0.01,
+    "seed": 42,
+    "outdir": "outputs"
+  },
+  "environment": {
+    "python": "3.12.7",
+    "qiskit": "2.6.3",
+    "qiskit-aer": "0.18.4",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "pylatexenc": "2.11"
+  },
+  "negative_control": {
+    "source": "Alternating 0101...",
+    "length": 16384,
+    "zero_pct": 50.0,
+    "one_pct": 50.0,
+    "shannon_entropy": 1.0,
+    "chi2_stat": 0.0,
+    "chi2_p_value": 1.0,
+    "runs_count": 16384,
+    "runs_z_score": 127.9882811903899,
+    "runs_p_value": 0.0,
+    "verdict": "FAIL (Runs)"
+  },
+  "demo_hex_tokens": [
+    "81c505c6c02797c195f47a14df15ad60",
+    "ea7cf9ff969529294b0d6a6b66503e63",
+    "ef72cdeedf3d25d37e0b05f9cef942ae"
+  ],
+  "demo_integer": 121,
+  "notes": "Seeded simulator outputs, not physical or cryptographic entropy.",
+  "audit": [
+    {
+      "source": "Ideal Quantum Simulator",
+      "length": 16384,
+      "zero_pct": 49.5361328125,
+      "one_pct": 50.4638671875,
+      "shannon_entropy": 0.9999379133723971,
+      "chi2_stat": 1.41015625,
+      "chi2_p_value": 0.2350304565864249,
+      "runs_count": 8076,
+      "runs_z_score": -1.8173200386216242,
+      "runs_p_value": 0.0691681234008613,
+      "verdict": "PASS"
+    },
+    {
+      "source": "Classical PRNG (random)",
+      "length": 16384,
+      "zero_pct": 49.8046875,
+      "one_pct": 50.1953125,
+      "shannon_entropy": 0.9999889930823526,
+      "chi2_stat": 0.25,
+      "chi2_p_value": 0.6170750774519739,
+      "runs_count": 8250,
+      "runs_z_score": 0.8926189883487271,
+      "runs_p_value": 0.3720612469789705,
+      "verdict": "PASS"
+    },
+    {
+      "source": "Raw Noisy QPU Simulation",
+      "length": 65536,
+      "zero_pct": 54.6417236328125,
+      "one_pct": 45.3582763671875,
+      "shannon_entropy": 0.9937742939481315,
+      "chi2_stat": 564.804931640625,
+      "chi2_p_value": 7.57517526857626e-125,
+      "runs_count": 32363,
+      "runs_z_score": -0.9740074604394156,
+      "runs_p_value": 0.33005283497204785,
+      "verdict": "FAIL (Frequency)"
+    },
+    {
+      "source": "Post-Processed Simulation (Von Neumann)",
+      "length": 16172,
+      "zero_pct": 50.117487014593124,
+      "one_pct": 49.882512985406876,
+      "shannon_entropy": 0.9999960172351019,
+      "chi2_stat": 0.08929013109077417,
+      "chi2_p_value": 0.7650815539530307,
+      "runs_count": 8038,
+      "runs_z_score": -0.769952900888545,
+      "runs_p_value": 0.44132783189075675,
+      "verdict": "PASS"
+    }
+  ],
+  "bonus_audit": [
+    {
+      "source": "Bonus: Simulated T1 relaxation + readout",
+      "length": 65536,
+      "zero_pct": 58.551025390625,
+      "one_pct": 41.448974609375,
+      "shannon_entropy": 0.9787979494596903,
+      "chi2_stat": 1916.7978515625,
+      "chi2_p_value": 0.0,
+      "runs_count": 32097,
+      "runs_z_score": 2.3049241618916954,
+      "runs_p_value": 0.02117082114382743,
+      "verdict": "FAIL (Frequency)"
+    },
+    {
+      "source": "Bonus: Simulated T1 + readout after Von Neumann",
+      "length": 16042,
+      "zero_pct": 50.62959730706894,
+      "one_pct": 49.37040269293106,
+      "shannon_entropy": 0.9998856222008834,
+      "chi2_stat": 2.5435731205585337,
+      "chi2_p_value": 0.11074391776410049,
+      "runs_count": 7984,
+      "runs_z_score": -0.5800734001609852,
+      "runs_p_value": 0.5618651207264624,
+      "verdict": "PASS"
+    }
+  ],
+  "byte_chi_square": {
+    "Ideal quantum": {
+      "bytes": 2048,
+      "chi2": 223.5,
+      "p": 0.9232053413579782
+    },
+    "Raw noisy QPU": {
+      "bytes": 8192,
+      "chi2": 900.875,
+      "p": 6.001809968346708e-73
+    },
+    "Von Neumann QPU": {
+      "bytes": 2021,
+      "chi2": 255.89262741217217,
+      "p": 0.47249575119855114
+    }
+  },
+  "von_neumann_retention_pct": 24.676513671875,
+  "dice_counts": {
+    "1": 321,
+    "2": 325,
+    "3": 312,
+    "4": 334,
+    "5": 331,
+    "6": 334
+  },
+  "noise_sweep": [
+    {
+      "p1_to_0": 0.0,
+      "raw_zero_pct": 49.6063232421875,
+      "raw_chi_p": 0.043839203550749786,
+      "vn_zero_pct": 50.542947779404585,
+      "vn_chi_p": 0.16444216389063857,
+      "vn_len": 16392,
+      "retention_pct": 25.01220703125,
+      "theory_retention_pct": 24.9975
+    },
+    {
+      "p1_to_0": 0.02,
+      "raw_zero_pct": 50.537109375,
+      "raw_chi_p": 0.005959526470109121,
+      "vn_zero_pct": 50.3792512845608,
+      "vn_chi_p": 0.33213818733778255,
+      "vn_len": 16348,
+      "retention_pct": 24.945068359375,
+      "theory_retention_pct": 24.9975
+    },
+    {
+      "p1_to_0": 0.05,
+      "raw_zero_pct": 52.032470703125,
+      "raw_chi_p": 2.3218852468417238e-25,
+      "vn_zero_pct": 50.263965623081646,
+      "vn_chi_p": 0.5004316655152683,
+      "vn_len": 16290,
+      "retention_pct": 24.8565673828125,
+      "theory_retention_pct": 24.96
+    },
+    {
+      "p1_to_0": 0.1,
+      "raw_zero_pct": 54.6417236328125,
+      "raw_chi_p": 7.57517526857626e-125,
+      "vn_zero_pct": 50.117487014593124,
+      "vn_chi_p": 0.7650815539530307,
+      "vn_len": 16172,
+      "retention_pct": 24.676513671875,
+      "theory_retention_pct": 24.7975
+    },
+    {
+      "p1_to_0": 0.15,
+      "raw_zero_pct": 57.06024169921875,
+      "raw_chi_p": 3.9368497615288003e-286,
+      "vn_zero_pct": 50.153345434061464,
+      "vn_chi_p": 0.6982693314807452,
+      "vn_len": 15977,
+      "retention_pct": 24.37896728515625,
+      "theory_retention_pct": 24.509999999999998
+    },
+    {
+      "p1_to_0": 0.2,
+      "raw_zero_pct": 59.59320068359375,
+      "raw_chi_p": 0.0,
+      "vn_zero_pct": 50.23832221163013,
+      "vn_chi_p": 0.5499072695604724,
+      "vn_len": 15735,
+      "retention_pct": 24.00970458984375,
+      "theory_retention_pct": 24.0975
+    }
+  ]
+}
